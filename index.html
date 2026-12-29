@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kunti Stuti</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; media-src blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b2426">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kunti Stuti">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="boot">
+
+<main id="lock">
+  <form id="lockForm">
+    <img src="icons/icon-192.png" width="88" height="88" alt="">
+    <h1 lang="hi">कुन्ती स्तुति</h1>
+    <label for="pw">Password</label>
+    <div class="pwrow">
+      <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required aria-describedby="pwmsg">
+      <button type="button" id="peek" aria-pressed="false">Show</button>
+    </div>
+    <p id="pwmsg" role="alert"></p>
+    <label class="check"><input id="remember" type="checkbox" checked> <span>Stay unlocked on this device</span></label>
+    <button class="gold" id="openBtn">Open</button>
+  </form>
+</main>
+
+<div id="app">
+  <nav id="list" aria-label="Shlokas">
+    <header><h1 lang="hi">कुन्ती स्तुति</h1><p>Śrīmad Bhāgavatam 1.8, shlokas 18 to 43</p></header>
+    <ol id="verses"></ol>
+    <footer>
+      <p id="offline"></p>
+      <p id="install" hidden>To keep this on your Home Screen, tap Share in Safari, then Add to Home Screen.</p>
+      <button type="button" class="plain" id="lockBtn">Lock the app</button>
+    </footer>
+  </nav>
+
+  <main id="player">
+    <div class="phead"><button type="button" class="plain" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Shlokas</button><h2 id="num" lang="hi"></h2></div>
+    <div id="stage"><div id="verse" lang="hi"></div></div>
+    <div id="count"><div id="dots" aria-hidden="true"></div><p id="rep"></p></div>
+    <button type="button" id="summary" aria-haspopup="dialog"></button>
+  </main>
+
+  <div id="dock">
+    <div id="bar"><i></i></div>
+    <button type="button" id="now" aria-label="Show the current shloka"><b lang="hi"></b><span></span></button>
+    <button type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M19 5v14L8 12z"/><path d="M6 5v14"/></svg></button>
+    <button type="button" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f p" d="M8 5v14l11-7z"/><path class="f s" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+    <button type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5 5v14l11-7z"/><path d="M18 5v14"/></svg></button>
+  </div>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheetT">
+  <form method="dialog">
+    <h2 id="sheetT">How to practise</h2>
+    <fieldset><legend>Play</legend><div class="seg">
+      <label><input type="radio" name="unit" value="full"><span>Full shloka</span></label>
+      <label><input type="radio" name="unit" value="half"><span>Half shloka</span></label></div></fieldset>
+    <div class="row"><span id="repL">Repeat each one</span><div class="step"><button type="button" id="less" aria-label="Fewer repeats">−</button><output id="reps" aria-labelledby="repL"></output><button type="button" id="more" aria-label="More repeats">+</button></div></div>
+    <label class="row"><span>Repeat until I stop it</span><input type="checkbox" class="sw" id="loop"></label>
+    <div class="row wide"><label for="speed">Speed</label><output id="speedO" for="speed"></output><input type="range" id="speed" min="0.5" max="1.25" step="0.05"></div>
+    <fieldset><legend>After each repeat</legend><div class="seg">
+      <label><input type="radio" name="gap" value="none"><span>No pause</span></label>
+      <label><input type="radio" name="gap" value="short"><span>Short pause</span></label>
+      <label><input type="radio" name="gap" value="turn"><span>My turn to chant</span></label></div></fieldset>
+    <label class="row"><span>Go on to the next one</span><input type="checkbox" class="sw" id="auto"></label>
+    <button class="gold">Done</button>
+  </form>
+</dialog>
+
+<audio id="audio" preload="auto"></audio>
+<noscript>This app needs JavaScript to unlock and play.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
