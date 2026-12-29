@@ -1,8 +1,14 @@
-# Kunti Stuti practice app
+# Kunti Stuti, Sri Rudram and Chamakam practice app
 
-A small web app for learning the Kunti Stuti (Srimad Bhagavatam 1.8.18 to 43) by repetition. It works offline and can be added to a phone's Home Screen.
+A small web app for learning by repetition:
 
-The verse text and the recitation in `data/` are encrypted (AES-256-GCM, with a key made from the password by PBKDF2-SHA-256, 600,000 rounds). They are decrypted only in the browser of someone who knows the password.
+- Kunti Stuti (Srimad Bhagavatam 1.8.18 to 43), by half or full shloka
+- Sri Rudram (Namakam) and Chamakam, by whole anuvaka or one part at a time, with accent (swara) marks that can be hidden
+- My practice: a playlist from any of the texts, with its own number of repeats for each piece
+
+It works offline and can be added to a phone's Home Screen. Each text's recitation is one file, downloaded the first time it is needed.
+
+The text and the recitations in `data/` are encrypted (AES-256-GCM, with a key made from the password by PBKDF2-SHA-256, 600,000 rounds). They are decrypted only in the browser of someone who knows the password.
 
 ## Publish
 

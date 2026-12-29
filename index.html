@@ -35,11 +35,11 @@
 </main>
 
 <div id="app">
-  <nav id="list" aria-label="Shlokas">
-    <header><h1 lang="hi">कुन्ती स्तुति</h1><p>Śrīmad Bhāgavatam 1.8, shlokas 18 to 43</p></header>
+  <nav id="list" aria-label="Texts">
     <div class="seg" role="radiogroup" aria-label="Show">
-      <label><input type="radio" name="tab" value="all"><span>All shlokas</span></label>
+      <label><input type="radio" name="tab" value="all"><span>All texts</span></label>
       <label><input type="radio" name="tab" value="list"><span>My practice</span></label></div>
+    <header id="texts"><div id="books" role="radiogroup" aria-label="Text"></div><p id="sub"></p></header>
     <ol id="verses" class="rows"></ol>
     <section id="practice" aria-label="My practice">
       <div id="pTop">
@@ -47,11 +47,11 @@
         <p id="pSum"></p>
       </div>
       <div id="pBar"><p id="pCount" role="status"></p><button type="button" class="plain" id="pAll">Select all</button><button type="button" class="plain" id="pNone">Clear</button><button type="button" class="gold" id="pDone">Done</button></div>
-      <p id="pEmpty">Choose the shlokas you want to practise and how many times to repeat each one.</p>
+      <p id="pEmpty">Choose what you want to practise, from any of the three texts, and how many times to repeat each piece.</p>
       <ol id="pRows" class="rows"></ol>
       <div id="pEnd">
         <label class="row" id="againRow"><span>Start again at the end</span><input type="checkbox" class="sw again"></label>
-        <button type="button" id="pEdit">Choose shlokas</button>
+        <button type="button" id="pEdit">Choose what to practise</button>
       </div>
     </section>
     <footer>
@@ -62,7 +62,7 @@
   </nav>
 
   <main id="player">
-    <div class="phead"><button type="button" class="plain" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Shlokas</button><div class="mid"><h2 id="num" lang="hi"></h2><p id="queue"></p></div></div>
+    <div class="phead"><button type="button" class="plain" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="mid"><h2 id="num" lang="hi"></h2><p id="queue"></p></div></div>
     <div id="stage"><div id="verse" lang="hi"></div></div>
     <div id="count"><div id="dots" aria-hidden="true"></div><p id="rep"></p></div>
     <button type="button" id="summary" aria-haspopup="dialog"></button>
@@ -70,7 +70,7 @@
 
   <div id="dock">
     <div id="bar"><i></i></div>
-    <button type="button" id="now" aria-label="Show the current shloka"><b lang="hi"></b><span></span></button>
+    <button type="button" id="now" aria-label="Show what is playing"><b lang="hi"></b><span></span></button>
     <button type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M19 5v14L8 12z"/><path d="M6 5v14"/></svg></button>
     <button type="button" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f p" d="M8 5v14l11-7z"/><path class="f s" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
     <button type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5 5v14l11-7z"/><path d="M18 5v14"/></svg></button>
@@ -80,9 +80,12 @@
 <dialog id="sheet" aria-labelledby="sheetT">
   <form method="dialog">
     <h2 id="sheetT">How to practise</h2>
-    <fieldset><legend>Play</legend><div class="seg">
+    <fieldset id="unitF"><legend>Play</legend><div class="seg">
       <label><input type="radio" name="unit" value="full"><span>Full shloka</span></label>
       <label><input type="radio" name="unit" value="half"><span>Half shloka</span></label></div></fieldset>
+    <fieldset id="sizeF"><legend>Play</legend><div class="seg">
+      <label><input type="radio" name="size" value="part"><span>One part</span></label>
+      <label><input type="radio" name="size" value="whole"><span>Whole anuvaka</span></label></div></fieldset>
     <div class="row"><span id="repL">Repeat each one</span><div class="step"><button type="button" id="less" aria-label="Fewer repeats">−</button><output id="reps" aria-labelledby="repL"></output><button type="button" id="more" aria-label="More repeats">+</button></div></div>
     <label class="row only-all"><span>Repeat until I stop it</span><input type="checkbox" class="sw" id="loop"></label>
     <div class="row wide"><label for="speed">Speed</label><output id="speedO" for="speed"></output><input type="range" id="speed" min="0.5" max="1.25" step="0.05"></div>
@@ -92,6 +95,7 @@
       <label><input type="radio" name="gap" value="turn"><span>My turn to chant</span></label></div></fieldset>
     <label class="row only-all"><span>Go on to the next one</span><input type="checkbox" class="sw" id="auto"></label>
     <label class="row only-list"><span>Start my practice again at the end</span><input type="checkbox" class="sw again"></label>
+    <label class="row"><span>Show accent (swara) marks</span><input type="checkbox" class="sw" id="swara"></label>
     <button class="gold">Done</button>
   </form>
 </dialog>

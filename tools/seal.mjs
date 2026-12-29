@@ -8,20 +8,21 @@ const b64=u=>Buffer.from(u).toString('base64'),ub=s=>new Uint8Array(Buffer.from(
 export const ITER=600000;
 export async function key(pw,salt,iter,use){const m=await wc.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFKC').trim()),'PBKDF2',false,['deriveKey']);
   return wc.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},m,{name:'AES-GCM',length:256},false,use)}
-export async function seal(text,audio,pw){
-  const salt=wc.getRandomValues(new Uint8Array(16)),k=await key(pw,salt,ITER,['encrypt']);
-  const enc=async d=>{const iv=wc.getRandomValues(new Uint8Array(12));return[iv,new Uint8Array(await wc.subtle.encrypt({name:'AES-GCM',iv},k,d))]};
-  const [ti,t]=await enc(text),[ai,a]=await enc(audio),name=`audio.${createHash('sha256').update(a).digest('hex').slice(0,12)}.enc`;
-  for(const f of readdirSync(root+'data'))if(/^audio\..*\.enc$/.test(f))unlinkSync(root+'data/'+f);
-  writeFileSync(root+'data/'+name,a);
-  writeFileSync(root+'data/vault.json',JSON.stringify({v:1,iter:ITER,salt:b64(salt),text:{iv:b64(ti),ct:b64(t)},audio:{iv:b64(ai),file:name,bytes:a.length}}));
-  stamp()}
-export async function open(pw){const v=JSON.parse(readFileSync(root+'data/vault.json','utf8')),k=await key(pw,ub(v.salt),v.iter,['decrypt']);
-  const dec=(iv,d)=>wc.subtle.decrypt({name:'AES-GCM',iv:ub(iv)},k,d).then(x=>new Uint8Array(x));
-  return[await dec(v.text.iv,ub(v.text.ct)),await dec(v.audio.iv,readFileSync(root+'data/'+v.audio.file))]}
+const put=async(k,d)=>{const iv=wc.getRandomValues(new Uint8Array(12)),a=new Uint8Array(await wc.subtle.encrypt({name:'AES-GCM',iv},k,d)),file=`audio.${createHash('sha256').update(a).digest('hex').slice(0,12)}.enc`;
+  writeFileSync(root+'data/'+file,a);return{iv:b64(iv),file,bytes:a.length}};
+const tidy=v=>{const used=[v.audio,...Object.values(v.packs??{})].map(p=>p.file);for(const f of readdirSync(root+'data'))if(/^audio\..*\.enc$/.test(f)&&!used.includes(f))unlinkSync(root+'data/'+f)};
+const load=()=>JSON.parse(readFileSync(root+'data/vault.json','utf8')),store=v=>{writeFileSync(root+'data/vault.json',JSON.stringify(v));tidy(v);stamp()};
+const sealText=async(k,t)=>{const iv=wc.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(new Uint8Array(await wc.subtle.encrypt({name:'AES-GCM',iv},k,t)))}};
+// packs: {r: sound of Rudram, c: sound of Chamakam}. A new salt and key: every device has to enter the password again.
+export async function seal(text,audio,packs,pw){const salt=wc.getRandomValues(new Uint8Array(16)),k=await key(pw,salt,ITER,['encrypt']),v={v:2,iter:ITER,salt:b64(salt),text:await sealText(k,text),audio:await put(k,audio),packs:{}};
+  for(const[b,d]of Object.entries(packs))v.packs[b]=await put(k,d);store(v)}
+export async function open(pw){const v=load(),k=await key(pw,ub(v.salt),v.iter,['decrypt']);
+  const dec=(iv,d)=>wc.subtle.decrypt({name:'AES-GCM',iv:ub(iv)},k,d).then(x=>new Uint8Array(x)),file=p=>dec(p.iv,readFileSync(root+'data/'+p.file)),packs={};
+  for(const[b,p]of Object.entries(v.packs??{}))packs[b]=await file(p);
+  return[await dec(v.text.iv,ub(v.text.ct)),await file(v.audio),packs]}
 // gives sw.js a new version whenever any published file changes, so installed copies update
 export function stamp(){const h=createHash('sha256');for(const f of['index.html','style.css','app.js','manifest.webmanifest','data/vault.json'])h.update(readFileSync(root+f));
   const p=root+'sw.js',s=readFileSync(p,'utf8');writeFileSync(p,s.replace(/const VERSION='[^']*'/,`const VERSION='${h.digest('hex').slice(0,10)}'`))}
-// replaces only the text, keeping the key and the audio file, so phones stay unlocked and don't download the chanting again
-export async function resealText(text,pw){await open(pw);const p=root+'data/vault.json',v=JSON.parse(readFileSync(p,'utf8')),k=await key(pw,ub(v.salt),v.iter,['encrypt']),iv=wc.getRandomValues(new Uint8Array(12));
-  v.text={iv:b64(iv),ct:b64(new Uint8Array(await wc.subtle.encrypt({name:'AES-GCM',iv},k,text)))};writeFileSync(p,JSON.stringify(v));stamp()}
+// replaces the text, and any sound files given, keeping the key, so phones stay unlocked and only download what is new
+export async function update(text,packs,pw){await open(pw);const v=load(),k=await key(pw,ub(v.salt),v.iter,['encrypt']);v.v=2;v.text=await sealText(k,text);v.packs??={};
+  for(const[b,d]of Object.entries(packs))v.packs[b]=await put(k,d);store(v)}

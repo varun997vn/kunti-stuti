@@ -34,7 +34,13 @@ svg .f{fill:currentColor}
 [data-view=list] #player,[data-view=player] #list{display:none}
 #list{overflow-y:auto;padding:calc(20px + var(--st)) calc(20px + var(--sr)) 24px calc(20px + var(--sl))}
 #list header{margin-bottom:12px}
-#list h1{font-size:1.875rem;line-height:1.5}
+#books{display:flex;gap:4px 22px;flex-wrap:wrap}
+#books label{position:relative;display:grid}
+#books input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#books span{font-size:1.375rem;line-height:1.6;padding:4px 0 6px;color:var(--soft);border-bottom:3px solid transparent}
+#books input:checked+span{color:var(--text);font-weight:600;border-color:var(--gold)}
+#books input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+#sub{margin-top:8px}
 #list header p,#list footer p{color:var(--soft)}
 .rows{list-style:none;padding:0}
 #list .seg{background:var(--raise);margin-bottom:14px}
@@ -44,9 +50,16 @@ svg .f{fill:currentColor}
 .pick span{font-size:1.125rem;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rows [aria-current=true]{background:var(--raise);box-shadow:-12px 0 0 var(--raise),12px 0 0 var(--raise)}
 .rows [aria-current=true] span{font-weight:600}
-#pRows li{display:flex;align-items:center;gap:8px}
-#pRows .pick{flex:1;min-width:0;cursor:pointer}
+.line{display:flex;align-items:center;gap:8px}
+.line .pick{flex:1;min-width:0;cursor:pointer}
+.pick .v{line-height:2.1}
+.more{display:flex;align-items:center;gap:14px;padding-left:calc(2.4rem + 8px);margin-top:-8px;color:var(--soft);font-size:.9375rem}
+.note{padding:0 0 10px calc(3rem + 8px);margin-top:-8px;color:var(--soft);font-size:.9375rem}
+.part .pick{grid-template-columns:3rem minmax(0,1fr)}
+#pRows>li>.line>button.pick{grid-template-columns:3rem minmax(0,1fr)}
+#verses .rows,#pRows .rows{margin-left:14px;margin-bottom:10px}
 #pRows label.pick{grid-template-columns:24px 2rem minmax(0,1fr);align-items:center}
+#pRows .part label.pick{grid-template-columns:24px 2.8rem minmax(0,1fr)}
 #pRows input{width:22px;height:22px;accent-color:var(--gold);margin:0}
 #pRows .step{flex:none}
 #pRows .step button{background:var(--raise);font-size:1.375rem}
@@ -75,6 +88,9 @@ svg .f{fill:currentColor}
 #verse{min-width:0;text-align:center;font-weight:600;line-height:1.62;word-spacing:.12em}
 #verse p{white-space:nowrap}
 #verse.wrap p{white-space:normal;text-wrap:balance}
+#verse.vedic{line-height:2.05;font-weight:400}
+#verse.flow .half{cursor:pointer;padding:.1em 0}
+#verse.vedic .half+.half{margin-top:.2em}
 #verse .uv{font-size:.6em;font-weight:400;color:var(--gold)}
 #verse .d{color:var(--gold);font-weight:400}
 #verse .half{color:var(--dim);transition:color .25s;border-radius:8px;cursor:pointer}
