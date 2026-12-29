@@ -37,7 +37,23 @@
 <div id="app">
   <nav id="list" aria-label="Shlokas">
     <header><h1 lang="hi">कुन्ती स्तुति</h1><p>Śrīmad Bhāgavatam 1.8, shlokas 18 to 43</p></header>
-    <ol id="verses"></ol>
+    <div class="seg" role="radiogroup" aria-label="Show">
+      <label><input type="radio" name="tab" value="all"><span>All shlokas</span></label>
+      <label><input type="radio" name="tab" value="list"><span>My practice</span></label></div>
+    <ol id="verses" class="rows"></ol>
+    <section id="practice" aria-label="My practice">
+      <div id="pTop">
+        <button type="button" class="gold" id="pPlay">Play my practice</button>
+        <p id="pSum"></p>
+      </div>
+      <div id="pBar"><p id="pCount" role="status"></p><button type="button" class="plain" id="pAll">Select all</button><button type="button" class="plain" id="pNone">Clear</button><button type="button" class="gold" id="pDone">Done</button></div>
+      <p id="pEmpty">Choose the shlokas you want to practise and how many times to repeat each one.</p>
+      <ol id="pRows" class="rows"></ol>
+      <div id="pEnd">
+        <label class="row" id="againRow"><span>Start again at the end</span><input type="checkbox" class="sw again"></label>
+        <button type="button" id="pEdit">Choose shlokas</button>
+      </div>
+    </section>
     <footer>
       <p id="offline"></p>
       <p id="install" hidden>To keep this on your Home Screen, tap Share in Safari, then Add to Home Screen.</p>
@@ -46,7 +62,7 @@
   </nav>
 
   <main id="player">
-    <div class="phead"><button type="button" class="plain" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Shlokas</button><h2 id="num" lang="hi"></h2></div>
+    <div class="phead"><button type="button" class="plain" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Shlokas</button><div class="mid"><h2 id="num" lang="hi"></h2><p id="queue"></p></div></div>
     <div id="stage"><div id="verse" lang="hi"></div></div>
     <div id="count"><div id="dots" aria-hidden="true"></div><p id="rep"></p></div>
     <button type="button" id="summary" aria-haspopup="dialog"></button>
@@ -68,13 +84,14 @@
       <label><input type="radio" name="unit" value="full"><span>Full shloka</span></label>
       <label><input type="radio" name="unit" value="half"><span>Half shloka</span></label></div></fieldset>
     <div class="row"><span id="repL">Repeat each one</span><div class="step"><button type="button" id="less" aria-label="Fewer repeats">−</button><output id="reps" aria-labelledby="repL"></output><button type="button" id="more" aria-label="More repeats">+</button></div></div>
-    <label class="row"><span>Repeat until I stop it</span><input type="checkbox" class="sw" id="loop"></label>
+    <label class="row only-all"><span>Repeat until I stop it</span><input type="checkbox" class="sw" id="loop"></label>
     <div class="row wide"><label for="speed">Speed</label><output id="speedO" for="speed"></output><input type="range" id="speed" min="0.5" max="1.25" step="0.05"></div>
     <fieldset><legend>After each repeat</legend><div class="seg">
       <label><input type="radio" name="gap" value="none"><span>No pause</span></label>
       <label><input type="radio" name="gap" value="short"><span>Short pause</span></label>
       <label><input type="radio" name="gap" value="turn"><span>My turn to chant</span></label></div></fieldset>
-    <label class="row"><span>Go on to the next one</span><input type="checkbox" class="sw" id="auto"></label>
+    <label class="row only-all"><span>Go on to the next one</span><input type="checkbox" class="sw" id="auto"></label>
+    <label class="row only-list"><span>Start my practice again at the end</span><input type="checkbox" class="sw again"></label>
     <button class="gold">Done</button>
   </form>
 </dialog>

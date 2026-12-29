@@ -36,18 +36,40 @@ svg .f{fill:currentColor}
 #list header{margin-bottom:12px}
 #list h1{font-size:1.875rem;line-height:1.5}
 #list header p,#list footer p{color:var(--soft)}
-#verses{list-style:none;padding:0}
-#verses button{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:8px;align-items:baseline;width:100%;text-align:left;padding:12px 0;min-height:52px;border-top:1px solid var(--line)}
-#verses b{color:var(--gold);font-weight:400;font-size:1.0625rem}
-#verses span{font-size:1.125rem;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#verses [aria-current=true]{background:var(--raise);box-shadow:-12px 0 0 var(--raise),12px 0 0 var(--raise)}
-#verses [aria-current=true] span{font-weight:600}
+.rows{list-style:none;padding:0}
+#list .seg{background:var(--raise);margin-bottom:14px}
+.pick{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:8px;align-items:baseline;width:100%;text-align:left;padding:12px 0;min-height:52px}
+.rows li{border-top:1px solid var(--line)}
+.pick b{color:var(--gold);font-weight:400;font-size:1.0625rem}
+.pick span{font-size:1.125rem;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows [aria-current=true]{background:var(--raise);box-shadow:-12px 0 0 var(--raise),12px 0 0 var(--raise)}
+.rows [aria-current=true] span{font-weight:600}
+#pRows li{display:flex;align-items:center;gap:8px}
+#pRows .pick{flex:1;min-width:0;cursor:pointer}
+#pRows label.pick{grid-template-columns:24px 2rem minmax(0,1fr);align-items:center}
+#pRows input{width:22px;height:22px;accent-color:var(--gold);margin:0}
+#pRows .step{flex:none}
+#pRows .step button{background:var(--raise);font-size:1.375rem}
+#pRows .step output{min-width:2.5rem;font-size:1.0625rem}
+#pTop{display:grid;gap:8px;margin-bottom:14px}
+#pTop p,#pEmpty,#pCount{color:var(--soft)}
+#pEmpty{margin:8px 0 16px}
+#pBar{position:sticky;top:calc(-20px - var(--st));z-index:1;display:flex;align-items:center;gap:12px;background:var(--bg);padding:calc(8px + var(--st)) 0 10px;margin-top:calc(0px - var(--st))}
+#pCount{flex:1}
+#pDone{width:auto;min-height:44px;padding:0 18px}
+#pEnd{display:grid;gap:10px;padding:10px 0 18px;border-top:1px solid var(--line)}
+#pEdit{border:1px solid var(--dim);border-radius:12px;min-height:48px;color:var(--gold)}
+#practice.empty #pEnd{border:0;padding-top:0}
+#practice.empty #pEdit{background:var(--gold);color:var(--ink);font-weight:600;border:0;min-height:52px}
 #list footer{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px;justify-items:start}
 
 #player{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;min-height:0;padding:var(--st) var(--sr) 0 var(--sl)}
 .phead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 12px}
 #back{display:flex;align-items:center;justify-self:start}
 #back svg{width:22px;height:22px}
+.mid{text-align:center}
+#queue{color:var(--soft);font-size:.9375rem;line-height:1.3}
+#queue:empty{display:none}
 #num{font-size:1.125rem;font-weight:400;color:var(--gold)}
 #stage{min-height:0;overflow-y:auto;display:grid;align-items:safe center;padding:4px 16px}
 #verse{min-width:0;text-align:center;font-weight:600;line-height:1.62;word-spacing:.12em}
@@ -81,6 +103,7 @@ svg .f{fill:currentColor}
 dialog{border:0;padding:0;color:inherit;background:var(--raise);width:min(100%,460px);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow-y:auto}
 dialog::backdrop{background:#0009}
 dialog form{display:grid;gap:16px;padding:22px calc(20px + var(--sr)) calc(20px + var(--sb)) calc(20px + var(--sl))}
+dialog.mine .only-all,dialog:not(.mine) .only-list{display:none}
 dialog h2{font-size:1.25rem}
 fieldset{border:0;padding:0;min-width:0}
 legend{padding:0;margin-bottom:8px;font-weight:400}
@@ -103,7 +126,7 @@ legend{padding:0;margin-bottom:8px;font-weight:400}
 .sw:checked::after{transform:translateX(20px);background:var(--ink)}
 
 @media (min-width:900px){
-  [data-view=list] #app,[data-view=player] #app{grid-template-columns:340px minmax(0,1fr)}
+  [data-view=list] #app,[data-view=player] #app{grid-template-columns:380px minmax(0,1fr)}
   [data-view=list] #player{display:grid}[data-view=player] #list{display:block}
   #list{border-right:1px solid var(--line)}#dock{grid-column:1/-1}#back{visibility:hidden}
   dialog{margin:auto;border-radius:20px}}

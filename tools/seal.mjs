@@ -22,3 +22,6 @@ export async function open(pw){const v=JSON.parse(readFileSync(root+'data/vault.
 // gives sw.js a new version whenever any published file changes, so installed copies update
 export function stamp(){const h=createHash('sha256');for(const f of['index.html','style.css','app.js','manifest.webmanifest','data/vault.json'])h.update(readFileSync(root+f));
   const p=root+'sw.js',s=readFileSync(p,'utf8');writeFileSync(p,s.replace(/const VERSION='[^']*'/,`const VERSION='${h.digest('hex').slice(0,10)}'`))}
+// replaces only the text, keeping the key and the audio file, so phones stay unlocked and don't download the chanting again
+export async function resealText(text,pw){await open(pw);const p=root+'data/vault.json',v=JSON.parse(readFileSync(p,'utf8')),k=await key(pw,ub(v.salt),v.iter,['encrypt']),iv=wc.getRandomValues(new Uint8Array(12));
+  v.text={iv:b64(iv),ct:b64(new Uint8Array(await wc.subtle.encrypt({name:'AES-GCM',iv},k,text)))};writeFileSync(p,JSON.stringify(v));stamp()}
